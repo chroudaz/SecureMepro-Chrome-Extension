@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>SecureMe Anti-Arnaques Pro</title>
+  <style>
+    :root {
+      --primary: #2DD4BF;
+      --danger: #EF4444;
+      --warning: #F59E0B;
+      --success: #10B981;
+      --dark: #111827;
+      --darker: #020617;
+    }
+    
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      margin: 0;
+      padding: 16px;
+      min-width: 380px;
+      background: var(--dark);
+      color: #F9FAFB;
+    }
+    
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+    
+    .status-badge {
+      background: var(--success);
+      color: white;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 10px;
+      font-weight: bold;
+    }
+    
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    
+    .stat-card {
+      background: var(--darker);
+      padding: 12px;
+      border-radius: 8px;
+      text-align: center;
+      border: 1px solid #1F2937;
+    }
+    
+    .stat-number {
+      font-size: 24px;
+      font-weight: bold;
+      color: var(--primary);
+    }
+    
+    .stat-label {
+      font-size: 11px;
+      color: #9CA3AF;
+      margin-top: 4px;
+    }
+    
+    .controls-section {
+      background: var(--darker);
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+    
+    .control-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    
+    .control-label {
+      font-size: 13px;
+      cursor: pointer;
+    }
+    
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px;
+    }
+    
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #6B7280;
+      transition: .4s;
+      border-radius: 24px;
+    }
+    
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: .4s;
+      border-radius: 50%;
+    }
+    
+    input:checked + .slider {
+      background-color: var(--primary);
+    }
+    
+    input:checked + .slider:before {
+      transform: translateX(20px);
+    }
+    
+    .protection-level {
+      display: flex;
+      gap: 8px;
+      margin-top: 15px;
+    }
+    
+    .level-btn {
+      flex: 1;
+      padding: 6px;
+      border: 1px solid #374151;
+      background: var(--darker);
+      color: #9CA3AF;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 11px;
+    }
+    
+    .level-btn.active {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: rgba(45, 212, 191, 0.1);
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1 style="margin: 0; font-size: 18px; color: var(--primary);">SecureMe Pro</h1>
+    <div class="status-badge" id="statusBadge">ACTIF</div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-number" id="scannedCount">0</div>
+      <div class="stat-label">Pages scannées</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number" id="blockedCount">0</div>
+      <div class="stat-label">Menaces bloquées</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number" id="reportsCount">0</div>
+      <div class="stat-label">Rapports</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number" id="protectionLevel">85%</div>
+      <div class="stat-label">Efficacité</div>
+    </div>
+  </div>
+
+  <div class="controls-section">
+    <h3 style="margin: 0 0 15px 0; font-size: 14px; color: var(--primary);">Protections Actives</h3>
+    
+    <div class="control-item">
+      <label class="control-label" for="toggleBlacklist">Liste noire avancée</label>
+      <label class="switch">
+        <input type="checkbox" id="toggleBlacklist" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+    
+    <div class="control-item">
+      <label class="control-label" for="toggleHeuristics">IA de détection</label>
+      <label class="switch">
+        <input type="checkbox" id="toggleHeuristics" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+    
+    <div class="control-item">
+      <label class="control-label" for="togglePayments">Paiements sécurisés</label>
+      <label class="switch">
+        <input type="checkbox" id="togglePayments" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+    
+    <div class="control-item">
+      <label class="control-label" for="toggleDownloads">Surveillance downloads</label>
+      <label class="switch">
+        <input type="checkbox" id="toggleDownloads" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="protection-level">
+      <button class="level-btn" data-level="basic">Basique</button>
+      <button class="level-btn active" data-level="standard">Standard</button>
+      <button class="level-btn" data-level="aggressive">Maximal</button>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

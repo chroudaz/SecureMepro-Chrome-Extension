@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>SecureMe Anti-Arnaques - Page bloquée</title>
+  <link rel="stylesheet" href="content-styles.css" /> 
+</head>
+<body class="secureme-body">
+  <div class="secureme-container">
+    <div class="secureme-card">
+      <h1 class="secureme-title">Page suspecte bloquée</h1>
+
+      <div id="secureme-reason-container"></div>
+      
+      <p class="secureme-text">
+        Ne téléphonez pas à un numéro affiché sur cette page, ne communiquez pas vos coordonnées bancaires
+        et ne laissez personne prendre le contrôle de votre ordinateur.
+      </p>
+
+      <div class="secureme-origin">
+        <span>URL d’origine :</span>
+        <code id="secureme-origin-url"></code>
+      </div>
+
+      <div class="secureme-actions">
+        <button id="secureme-back" class="secureme-btn danger">
+          Retour en arrière (recommandé)
+        </button>
+        <button id="secureme-continue" class="secureme-btn secondary">
+          Continuer quand même (déconseillé)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="blocked.js"></script> 
+</body>
+</html>
